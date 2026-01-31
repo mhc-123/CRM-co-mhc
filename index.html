@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRM co & mhc</title>
+  <style>
+    :root{
+      /* Palette co & mhc (approx depuis ton logo) */
+      --navy:#193A58;
+      --teal:#14A491;
+      --teal-dark:#0E7373;
+      --orange:#D66E0E;
+      --gold:#DF9D0A;
+      --bg:#F7FAFB;         /* fond doux */
+      --card:#FFFFFF;
+      --text: var(--navy);
+      --muted:#5c6b74;
+      --border: rgba(25,58,88,.16);
+      --shadow: 0 12px 32px rgba(25,58,88,.10);
+      --r: 18px;
+
+      --ok: rgba(20,164,145,.18);
+      --warn: rgba(223,157,10,.18);
+      --bad: rgba(214,110,14,.18);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(20,164,145,.18), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(214,110,14,.12), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+
+    header{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 18px 10px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .logoBox{
+      width:42px;height:42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(20,164,145,.30), rgba(214,110,14,.22));
+      border: 1px solid rgba(25,58,88,.14);
+      box-shadow: 0 10px 24px rgba(25,58,88,.10);
+      display:flex;align-items:center;justify-content:center;
+      font-weight: 900;
+      letter-spacing:.5px;
+      color: var(--navy);
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(20px, 2.1vw, 28px);
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.35;
+    }
+
+    .topActions{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    }
+
+    main{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px 40px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin: 10px 0 14px;
+    }
+    .tab{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.70);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 900;
+      font-size: 13px;
+      color: var(--navy);
+      cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .tab.active{
+      background: linear-gradient(135deg, rgba(20,164,145,.22), rgba(223,157,10,.16));
+      border-color: rgba(25,58,88,.22);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hd{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: linear-gradient(90deg, rgba(20,164,145,.14), rgba(214,110,14,.08));
+    }
+    .hd strong{
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .bd{padding:14px}
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+    }
+    .pill label{ font-size: 12px; color: var(--muted); }
+
+    input[type="search"], input[type="text"], input[type="number"], input[type="date"], select, textarea{
+      width:100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      outline:none;
+      font-size: 14px;
+      background: rgba(255,255,255,.95);
+      color: var(--text);
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+
+    .btnrow{ display:flex; gap:10px; flex-wrap:wrap; }
+    button{
+      border:0;
+      cursor:pointer;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing:.2px;
+      color: var(--navy);
+      background: rgba(20,164,145,.22);
+      transition: transform .05s ease, filter .15s ease;
+    }
+    button:hover{ filter: brightness(0.99); }
+    button:active{ transform: translateY(1px); }
+    .primary{
+      background: linear-gradient(135deg, rgba(20,164,145,.34), rgba(223,157,10,.20));
+    }
+    .danger{ background: rgba(214,110,14,.22); }
+    .ghost{
+      background: rgba(25,58,88,.05);
+      border: 1px dashed rgba(25,58,88,.22);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td{
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(25,58,88,.10);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      white-space:nowrap;
+    }
+    tr:hover td{ background: rgba(20,164,145,.06); }
+
+    .muted{ color: var(--muted); font-size: 12px; }
+    .small{ font-size: 12px; }
+    .two{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    @media (max-width: 520px){ .two{grid-template-columns:1fr} }
+
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      border: 1px solid rgba(25,58,88,.18);
+      white-space:nowrap;
+      background: rgba(255,255,255,.7);
+    }
+
+    .kpiRow{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap:10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px){
+      .kpiRow{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width: 520px){
+      .kpiRow{grid-template-columns: 1fr;}
+    }
+    .kpi{
+      border:1px solid rgba(25,58,88,.14);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.7);
+    }
+    .kpi .label{font-size:12px;color:var(--muted)}
+    .kpi .value{font-size:18px;font-weight:1000; margin-top:4px}
+    .kpi.ok{ background: var(--ok); }
+    .kpi.warn{ background: var(--warn); }
+    .kpi.bad{ background: var(--bad); }
+
+    .hide{display:none !important;}
+    .note{
+      margin-top:10px;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+    .divider{
+      height:1px; background: rgba(25,58,88,.10); margin: 12px 0;
+    }
+    .rightHint{
+      font-size:12px;color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logoBox" title="co & mhc">c∞</div>
+    <div>
+      <h1>CRM co & mhc</h1>
+      <div class="sub">Supports • Campagnes • Ventes • ROI automatique (stockage privé dans ton navigateur + export/import)</div>
+    </div>
+  </div>
+
+  <div class="topActions">
+    <button class="ghost" id="exportBtn">Exporter</button>
+    <button class="ghost" id="importBtn">Importer</button>
+    <button class="danger" id="wipeBtn" title="Effacer toute la base">Tout effacer</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" data-tab="supports">📦 Supports</button>
+    <button class="tab" data-tab="campaigns">📣 Campagnes</button>
+    <button class="tab" data-tab="sales">💳 Ventes</button>
+    <button class="tab" data-tab="roi">📈 ROI</button>
+  </div>
+
+  <!-- ====== SUPPORTS ====== -->
+  <section id="tab-supports">
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <strong>Liste des supports</strong>
+          <div class="controls">
+            <div class="pill" style="gap:10px;">
+              <label for="supportSearch">Recherche</label>
+              <input id="supportSearch" type="search" placeholder="nom, type, domaine…" style="width:260px; max-width:55vw;" />
+            </div>
+            <button class="ghost" id="newSupportBtn">+ Nouveau support</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="muted">Ajoute vos guides/quiz/outils au fur et à mesure. Ils seront disponibles ensuite dans “Ventes”.</div>
+          <div style="overflow:auto; margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Type</th>
+                  <th>Prix</th>
+                  <th>Actif</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="supportTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <strong id="supportFormTitle">Nouveau support</strong>
+          <span class="rightHint">Catalogue</span>
+        </div>
+        <div class="bd">
+          <form id="supportForm">
+            <input type="hidden" id="supportId" />
+            <div>
+              <label class="muted small" for="supportName">Nom</label>
+              <input id="supportName" type="text" required placeholder="Ex : Guide IA – Maîtriser l’art du prompt" />
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="supportType">Type</label>
+                <select id="supportType">
+                  <option value="Guide">Guide</option>
+                  <option value="Quiz">Quiz</option>
+                  <option value="Outil">Outil</option>
+                  <option value="Template">Template</option>
+                  <option value="Pack">Pack</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div>
+                <label class="muted small" for="supportPrice">Prix (€)</label>
+                <input id="supportPrice" type="number" min="0" step="0.01" placeholder="19.00" />
+              </div>
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="supportDomain">Domaine</label>
+                <input id="supportDomain" type="text" placeholder="IA / Business / Organisation / …" />
+              </div>
+              <div>
+                <label class="muted small" for="supportAudience">Public</label>
+                <input id="supportAudience" type="text" placeholder="Débutants / Entrepreneurs / …" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="supportActive">Actif</label>
+              <select id="supportActive">
+                <option value="true">Oui</option>
+                <option value="false">Non</option>
+              </select>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="supportNotes">Notes</label>
+              <textarea id="supportNotes" placeholder="Infos internes : version, lien Payhip, idées, etc."></textarea>
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="primary" type="submit">Enregistrer</button>
+              <button class="danger" type="button" id="deleteSupportBtn" disabled>Supprimer</button>
+              <button class="ghost" type="button" id="clearSupportBtn">Réinitialiser</button>
+            </div>
+
+            <div class="note">Astuce : mets “Actif = Non” pour masquer un support “archivé” tout en gardant l’historique de ventes.</div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====== CAMPAIGNS ====== -->
+  <section id="tab-campaigns" class="hide">
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <strong>Liste des campagnes</strong>
+          <div class="controls">
+            <div class="pill" style="gap:10px;">
+              <label for="campaignSearch">Recherche</label>
+              <input id="campaignSearch" type="search" placeholder="nom, plateforme, objectif…" style="width:260px; max-width:55vw;" />
+            </div>
+            <button class="ghost" id="newCampaignBtn">+ Nouvelle campagne</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="muted">Ici tu poses vos campagnes (pub/organique/email) + budget. Le ROI se calcule via les ventes liées.</div>
+          <div style="overflow:auto; margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Plateforme</th>
+                  <th>Budget (€)</th>
+                  <th>Dates</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="campaignTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <strong id="campaignFormTitle">Nouvelle campagne</strong>
+          <span class="rightHint">Campagnes</span>
+        </div>
+        <div class="bd">
+          <form id="campaignForm">
+            <input type="hidden" id="campaignId" />
+
+            <div>
+              <label class="muted small" for="campaignName">Nom</label>
+              <input id="campaignName" type="text" required placeholder="Ex : Meta – Test créa A/B – Février" />
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="campaignPlatform">Plateforme</label>
+                <select id="campaignPlatform">
+                  <option value="Meta Ads">Meta Ads</option>
+                  <option value="Instagram (organique)">Instagram (organique)</option>
+                  <option value="Facebook (organique)">Facebook (organique)</option>
+                  <option value="Email / Newsletter">Email / Newsletter</option>
+                  <option value="YouTube (organique)">YouTube (organique)</option>
+                  <option value="Google Ads">Google Ads</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div>
+                <label class="muted small" for="campaignBudget">Budget (€)</label>
+                <input id="campaignBudget" type="number" min="0" step="0.01" placeholder="120.00" />
+              </div>
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="campaignStart">Début</label>
+                <input id="campaignStart" type="date" />
+              </div>
+              <div>
+                <label class="muted small" for="campaignEnd">Fin</label>
+                <input id="campaignEnd" type="date" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="campaignGoal">Objectif</label>
+              <input id="campaignGoal" type="text" placeholder="Ventes / Trafic / Leads / Test prix…" />
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="campaignNotes">Notes (créa, ciblage, angle, etc.)</label>
+              <textarea id="campaignNotes" placeholder="Ex : créa A = promesse, créa B = preuve, audiences…"></textarea>
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="primary" type="submit">Enregistrer</button>
+              <button class="danger" type="button" id="deleteCampaignBtn" disabled>Supprimer</button>
+              <button class="ghost" type="button" id="clearCampaignBtn">Réinitialiser</button>
+            </div>
+
+            <div class="note">Conseil : si une campagne n’a pas de budget (organique), laisse 0€ → ROI calculé mais ROAS/ROI% sera “infini” si ventes.</div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====== SALES ====== -->
+  <section id="tab-sales" class="hide">
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <strong>Liste des ventes</strong>
+          <div class="controls">
+            <div class="pill" style="gap:10px;">
+              <label for="saleSearch">Recherche</label>
+              <input id="saleSearch" type="search" placeholder="client, support, campagne…" style="width:260px; max-width:55vw;" />
+            </div>
+            <button class="ghost" id="newSaleBtn">+ Nouvelle vente</button>
+          </div>
+        </div>
+
+        <div class="bd">
+          <div class="muted">Chaque vente doit être liée à un support + (optionnel) une campagne. C’est ce lien qui alimente le ROI.</div>
+          <div style="overflow:auto; margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Client</th>
+                  <th>Support</th>
+                  <th>Campagne</th>
+                  <th>Montant (€)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="saleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <strong id="saleFormTitle">Nouvelle vente</strong>
+          <span class="rightHint">Ventes</span>
+        </div>
+        <div class="bd">
+          <form id="saleForm">
+            <input type="hidden" id="saleId" />
+
+            <div class="two">
+              <div>
+                <label class="muted small" for="saleDate">Date</label>
+                <input id="saleDate" type="date" />
+              </div>
+              <div>
+                <label class="muted small" for="saleAmount">Montant (€)</label>
+                <input id="saleAmount" type="number" min="0" step="0.01" placeholder="19.00" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="saleClient">Client (nom ou email)</label>
+              <input id="saleClient" type="text" placeholder="Ex : Sophie / sophie@mail.com" />
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="saleSupport">Support</label>
+                <select id="saleSupport"></select>
+              </div>
+              <div>
+                <label class="muted small" for="saleCampaign">Campagne</label>
+                <select id="saleCampaign"></select>
+              </div>
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="saleChannel">Canal</label>
+                <select id="saleChannel">
+                  <option value="Payhip">Payhip</option>
+                  <option value="DM Instagram">DM Instagram</option>
+                  <option value="DM Facebook">DM Facebook</option>
+                  <option value="Email">Email</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div>
+                <label class="muted small" for="saleCoupon">Code promo (optionnel)</label>
+                <input id="saleCoupon" type="text" placeholder="Ex : PROMO997" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="saleNotes">Notes</label>
+              <textarea id="saleNotes" placeholder="Ex : provenance, retour, détail commande…"></textarea>
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="primary" type="submit">Enregistrer</button>
+              <button class="danger" type="button" id="deleteSaleBtn" disabled>Supprimer</button>
+              <button class="ghost" type="button" id="clearSaleBtn">Réinitialiser</button>
+            </div>
+
+            <div class="note">Astuce : si tu choisis un support, le montant se pré-remplit avec le prix du support (modifiable).</div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====== ROI ====== -->
+  <section id="tab-roi" class="hide">
+    <div class="card">
+      <div class="hd">
+        <strong>Dashboard ROI (calcul automatique)</strong>
+        <div class="controls">
+          <div class="pill">
+            <label for="roiCampaignFilter">Campagne</label>
+            <select id="roiCampaignFilter"></select>
+          </div>
+          <div class="pill">
+            <label for="roiFrom">Du</label>
+            <input id="roiFrom" type="date" />
+          </div>
+          <div class="pill">
+            <label for="roiTo">Au</label>
+            <input id="roiTo" type="date" />
+          </div>
+          <button class="ghost" id="roiClearDates">Réinitialiser dates</button>
+        </div>
+      </div>
+
+      <div class="bd">
+        <div class="kpiRow" id="kpiRow"></div>
+
+        <div class="divider"></div>
+
+        <div class="muted">Table par campagne (CA / dépenses / ROI / ROAS / coût par vente). Les chiffres se mettent à jour quand tu ajoutes/modifies une campagne ou une vente.</div>
+
+        <div style="overflow:auto; margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Campagne</th>
+                <th>Plateforme</th>
+                <th>Dépenses (€)</th>
+                <th>CA (€)</th>
+                <th>Bénéfice (€)</th>
+                <th>ROI %</th>
+                <th>ROAS</th>
+                <th>Ventes</th>
+                <th>Coût/vente</th>
+              </tr>
+            </thead>
+            <tbody id="roiTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          Formules :
+          <strong>CA</strong> = somme des ventes liées •
+          <strong>Bénéfice</strong> = CA − dépenses •
+          <strong>ROI%</strong> = (Bénéfice ÷ dépenses)×100 •
+          <strong>ROAS</strong> = CA ÷ dépenses.
+          Si dépenses = 0€, ROI%/ROAS sont affichés comme “—” (ou “∞” si CA &gt; 0).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="fileInput" accept="application/json" style="display:none" />
+</main>
+
+<script>
+/* =========================
+   IndexedDB (fiable + notes longues)
+========================= */
+const DB_NAME = "co_mhc_crm_db";
+const DB_VER  = 1;
+
+const STORE_SUPPORTS  = "supports";
+const STORE_CAMPAIGNS = "campaigns";
+const STORE_SALES     = "sales";
+
+function openDB(){
+  return new Promise((resolve, reject)=>{
+    const req = indexedDB.open(DB_NAME, DB_VER);
+
+    req.onupgradeneeded = ()=>{
+      const db = req.result;
+      if(!db.objectStoreNames.contains(STORE_SUPPORTS)){
+        const st = db.createObjectStore(STORE_SUPPORTS, { keyPath:"id" });
+        st.createIndex("name","name",{unique:false});
+        st.createIndex("active","active",{unique:false});
+      }
+      if(!db.objectStoreNames.contains(STORE_CAMPAIGNS)){
+        const st = db.createObjectStore(STORE_CAMPAIGNS, { keyPath:"id" });
+        st.createIndex("name","name",{unique:false});
+        st.createIndex("platform","platform",{unique:false});
+      }
+      if(!db.objectStoreNames.contains(STORE_SALES)){
+        const st = db.createObjectStore(STORE_SALES, { keyPath:"id" });
+        st.createIndex("date","date",{unique:false});
+        st.createIndex("supportId","supportId",{unique:false});
+        st.createIndex("campaignId","campaignId",{unique:false});
+      }
+    };
+
+    req.onsuccess = ()=> resolve(req.result);
+    req.onerror = ()=> reject(req.error);
+  });
+}
+
+async function dbAll(store){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(store, "readonly");
+    const st = tx.objectStore(store);
+    const req = st.getAll();
+    req.onsuccess = ()=> resolve(req.result || []);
+    req.onerror = ()=> reject(req.error);
+  });
+}
+async function dbPut(store, item){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(store, "readwrite");
+    tx.objectStore(store).put(item);
+    tx.oncomplete = ()=> resolve(true);
+    tx.onerror = ()=> reject(tx.error);
+  });
+}
+async function dbDelete(store, id){
+  const db = await openDB();
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(store, "readwrite");
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = ()=> resolve(true);
+    tx.onerror = ()=> reject(tx.error);
+  });
+}
+async function dbClearAll(){
+  const db = await openDB();
+  const stores = [STORE_SUPPORTS, STORE_CAMPAIGNS, STORE_SALES];
+  return new Promise((resolve, reject)=>{
+    const tx = db.transaction(stores, "readwrite");
+    stores.forEach(s=> tx.objectStore(s).clear());
+    tx.oncomplete = ()=> resolve(true);
+    tx.onerror = ()=> reject(tx.error);
+  });
+}
+
+/* =========================
+   Helpers
+========================= */
+const el = (id)=> document.getElementById(id);
+const $$ = (sel)=> Array.from(document.querySelectorAll(sel));
+
+function uid(prefix="id"){
+  return prefix + "_" + Math.random().toString(16).slice(2) + "_" + Date.now().toString(16);
+}
+function normalize(s){ return (s||"").toLowerCase().trim(); }
+function escapeHtml(str){
+  return String(str ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+function fmtEUR(n){
+  const v = Number(n || 0);
+  return v.toLocaleString("fr-FR", { style:"currency", currency:"EUR" });
+}
+function fmtNum(n){
+  const v = Number(n || 0);
+  return v.toLocaleString("fr-FR", { maximumFractionDigits:2 });
+}
+function fmtDate(d){
+  if(!d) return "—";
+  try{
+    return new Date(d+"T00:00:00").toLocaleDateString("fr-FR",{year:"numeric",month:"short",day:"2-digit"});
+  }catch{
+    return d;
+  }
+}
+function inRange(dateStr, fromStr, toStr){
+  if(!fromStr && !toStr) return true;
+  if(!dateStr) return false;
+  const d = new Date(dateStr+"T00:00:00").getTime();
+  if(fromStr){
+    const f = new Date(fromStr+"T00:00:00").getTime();
+    if(d < f) return false;
+  }
+  if(toStr){
+    const t = new Date(toStr+"T00:00:00").getTime();
+    if(d > t) return false;
+  }
+  return true;
+}
+
+/* =========================
+   State
+========================= */
+const state = {
+  supports: [],
+  campaigns: [],
+  sales: [],
+  supportQ: "",
+  campaignQ: "",
+  saleQ: "",
+  selectedSupportId: null,
+  selectedCampaignId: null,
+  selectedSaleId: null,
+};
+
+/* =========================
+   Tabs
+========================= */
+function showTab(name){
+  const map = {
+    supports: el("tab-supports"),
+    campaigns: el("tab-campaigns"),
+    sales: el("tab-sales"),
+    roi: el("tab-roi"),
+  };
+  Object.entries(map).forEach(([k, node])=>{
+    node.classList.toggle("hide", k !== name);
+  });
+  $$(".tab").forEach(b=> b.classList.toggle("active", b.dataset.tab === name));
+  if(name === "roi") renderROI();
+}
+$$(".tab").forEach(b=> b.addEventListener("click", ()=> showTab(b.dataset.tab)));
+
+/* =========================
+   SUPPORTS UI
+========================= */
+function supportsFiltered(){
+  const q = normalize(state.supportQ);
+  return state.supports
+    .filter(s=>{
+      if(!q) return true;
+      const blob = [s.name,s.type,s.domain,s.audience,s.notes].map(normalize).join(" ");
+      return blob.includes(q);
+    })
+    .sort((a,b)=>(a.name||"").localeCompare(b.name||"", "fr", {sensitivity:"base"}));
+}
+
+function setSupportForm(s){
+  el("supportId").value = s?.id || "";
+  el("supportName").value = s?.name || "";
+  el("supportType").value = s?.type || "Guide";
+  el("supportPrice").value = (s?.price ?? "").toString();
+  el("supportDomain").value = s?.domain || "";
+  el("supportAudience").value = s?.audience || "";
+  el("supportActive").value = String(s?.active ?? true);
+  el("supportNotes").value = s?.notes || "";
+
+  const isEdit = !!s?.id;
+  el("supportFormTitle").textContent = isEdit ? "Modifier le support" : "Nouveau support";
+  el("deleteSupportBtn").disabled = !isEdit;
+}
+
+function clearSupportForm(){
+  state.selectedSupportId = null;
+  setSupportForm(null);
+}
+
+function renderSupportTable(){
+  const tb = el("supportTbody");
+  tb.innerHTML = "";
+  const items = supportsFiltered();
+
+  if(items.length === 0){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    td.className = "muted";
+    td.style.padding = "14px 8px";
+    td.textContent = "Aucun support. Clique sur “+ Nouveau support”.";
+    tr.appendChild(td);
+    tb.appendChild(tr);
+    return;
+  }
+
+  items.forEach(s=>{
+    const tr = document.createElement("tr");
+
+    const td1 = document.createElement("td");
+    td1.innerHTML = `<strong>${escapeHtml(s.name||"")}</strong>
+      <div class="muted">${escapeHtml(s.domain||"")}${s.audience ? " · "+escapeHtml(s.audience) : ""}</div>`;
+    tr.appendChild(td1);
+
+    const td2 = document.createElement("td");
+    td2.innerHTML = `<span class="tag">${escapeHtml(s.type||"")}</span>`;
+    tr.appendChild(td2);
+
+    const td3 = document.createElement("td");
+    td3.textContent = s.price != null && s.price !== "" ? fmtEUR(s.price) : "—";
+    tr.appendChild(td3);
+
+    const td4 = document.createElement("td");
+    td4.innerHTML = s.active ? `<span class="tag">Oui</span>` : `<span class="tag">Non</span>`;
+    tr.appendChild(td4);
+
+    const td5 = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "ghost";
+    btn.textContent = "Ouvrir";
+    btn.addEventListener("click", ()=>{
+      state.selectedSupportId = s.id;
+      setSupportForm(s);
+    });
+    td5.appendChild(btn);
+    tr.appendChild(td5);
+
+    tb.appendChild(tr);
+  });
+}
+
+/* =========================
+   CAMPAIGNS UI
+========================= */
+function campaignsFiltered(){
+  const q = normalize(state.campaignQ);
+  return state.campaigns
+    .filter(c=>{
+      if(!q) return true;
+      const blob = [c.name,c.platform,c.goal,c.notes].map(normalize).join(" ");
+      return blob.includes(q);
+    })
+    .sort((a,b)=>{
+      const ad = a.start ? new Date(a.start+"T00:00:00").getTime() : Infinity;
+      const bd = b.start ? new Date(b.start+"T00:00:00").getTime() : Infinity;
+      if(ad !== bd) return ad - bd;
+      return (a.name||"").localeCompare(b.name||"", "fr", {sensitivity:"base"});
+    });
+}
+
+function setCampaignForm(c){
+  el("campaignId").value = c?.id || "";
+  el("campaignName").value = c?.name || "";
+  el("campaignPlatform").value = c?.platform || "Meta Ads";
+  el("campaignBudget").value = (c?.budget ?? "").toString();
+  el("campaignStart").value = c?.start || "";
+  el("campaignEnd").value = c?.end || "";
+  el("campaignGoal").value = c?.goal || "";
+  el("campaignNotes").value = c?.notes || "";
+
+  const isEdit = !!c?.id;
+  el("campaignFormTitle").textContent = isEdit ? "Modifier la campagne" : "Nouvelle campagne";
+  el("deleteCampaignBtn").disabled = !isEdit;
+}
+function clearCampaignForm(){
+  state.selectedCampaignId = null;
+  setCampaignForm(null);
+}
+
+function renderCampaignTable(){
+  const tb = el("campaignTbody");
+  tb.innerHTML = "";
+  const items = campaignsFiltered();
+
+  if(items.length === 0){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    td.className = "muted";
+    td.style.padding = "14px 8px";
+    td.textContent = "Aucune campagne. Clique sur “+ Nouvelle campagne”.";
+    tr.appendChild(td);
+    tb.appendChild(tr);
+    return;
+  }
+
+  items.forEach(c=>{
+    const tr = document.createElement("tr");
+
+    const td1 = document.createElement("td");
+    td1.innerHTML = `<strong>${escapeHtml(c.name||"")}</strong>
+      <div class="muted">${escapeHtml(c.goal||"")}</div>`;
+    tr.appendChild(td1);
+
+    const td2 = document.createElement("td");
+    td2.innerHTML = `<span class="tag">${escapeHtml(c.platform||"")}</span>`;
+    tr.appendChild(td2);
+
+    const td3 = document.createElement("td");
+    td3.textContent = fmtEUR(c.budget || 0);
+    tr.appendChild(td3);
+
+    const td4 = document.createElement("td");
+    td4.textContent = `${c.start ? fmtDate(c.start) : "—"} → ${c.end ? fmtDate(c.end) : "—"}`;
+    tr.appendChild(td4);
+
+    const td5 = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "ghost";
+    btn.textContent = "Ouvrir";
+    btn.addEventListener("click", ()=>{
+      state.selectedCampaignId = c.id;
+      setCampaignForm(c);
+    });
+    td5.appendChild(btn);
+    tr.appendChild(td5);
+
+    tb.appendChild(tr);
+  });
+}
+
+/* =========================
+   SALES UI
+========================= */
+function salesFiltered(){
+  const q = normalize(state.saleQ);
+  return state.sales
+    .filter(s=>{
+      if(!q) return true;
+      const support = state.supports.find(x=> x.id === s.supportId);
+      const camp = state.campaigns.find(x=> x.id === s.campaignId);
+      const blob = [
+        s.client, s.channel, s.coupon, s.notes,
+        support?.name, camp?.name
+      ].map(normalize).join(" ");
+      return blob.includes(q);
+    })
+    .sort((a,b)=>{
+      const ad = a.date ? new Date(a.date+"T00:00:00").getTime() : 0;
+      const bd = b.date ? new Date(b.date+"T00:00:00").getTime() : 0;
+      return bd - ad;
+    });
+}
+
+function setSaleForm(s){
+  el("saleId").value = s?.id || "";
+  el("saleDate").value = s?.date || new Date().toISOString().slice(0,10);
+  el("saleAmount").value = (s?.amount ?? "").toString();
+  el("saleClient").value = s?.client || "";
+  el("saleSupport").value = s?.supportId || (state.supports[0]?.id || "");
+  el("saleCampaign").value = s?.campaignId || "";
+  el("saleChannel").value = s?.channel || "Payhip";
+  el("saleCoupon").value = s?.coupon || "";
+  el("saleNotes").value = s?.notes || "";
+
+  const isEdit = !!s?.id;
+  el("saleFormTitle").textContent = isEdit ? "Modifier la vente" : "Nouvelle vente";
+  el("deleteSaleBtn").disabled = !isEdit;
+}
+function clearSaleForm(){
+  state.selectedSaleId = null;
+  setSaleForm(null);
+}
+
+function renderSaleTable(){
+  const tb = el("saleTbody");
+  tb.innerHTML = "";
+  const items = salesFiltered();
+
+  if(items.length === 0){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 6;
+    td.className = "muted";
+    td.style.padding = "14px 8px";
+    td.textContent = "Aucune vente. Clique sur “+ Nouvelle vente”.";
+    tr.appendChild(td);
+    tb.appendChild(tr);
+    return;
+  }
+
+  items.forEach(s=>{
+    const support = state.supports.find(x=> x.id === s.supportId);
+    const camp = state.campaigns.find(x=> x.id === s.campaignId);
+
+    const tr = document.createElement("tr");
+
+    const td1 = document.createElement("td");
+    td1.textContent = s.date ? fmtDate(s.date) : "—";
+    tr.appendChild(td1);
+
+    const td2 = document.createElement("td");
+    td2.innerHTML = `<strong>${escapeHtml(s.client||"—")}</strong>
+      <div class="muted">${escapeHtml(s.channel||"")}${s.coupon ? " · "+escapeHtml(s.coupon) : ""}</div>`;
+    tr.appendChild(td2);
+
+    const td3 = document.createElement("td");
+    td3.textContent = support?.name || "—";
+    tr.appendChild(td3);
+
+    const td4 = document.createElement("td");
+    td4.textContent = camp?.name || "—";
+    tr.appendChild(td4);
+
+    const td5 = document.createElement("td");
+    td5.textContent = fmtEUR(s.amount || 0);
+    tr.appendChild(td5);
+
+    const td6 = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "ghost";
+    btn.textContent = "Ouvrir";
+    btn.addEventListener("click", ()=>{
+      state.selectedSaleId = s.id;
+      setSaleForm(s);
+    });
+    td6.appendChild(btn);
+    tr.appendChild(td6);
+
+    tb.appendChild(tr);
+  });
+}
+
+function refreshSaleSelects(){
+  // Supports
+  const selS = el("saleSupport");
+  selS.innerHTML = "";
+  const activeSupports = state.supports.filter(s=> s.active !== false);
+  if(activeSupports.length === 0){
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "— Ajoute un support d’abord —";
+    selS.appendChild(opt);
+  }else{
+    activeSupports
+      .slice()
+      .sort((a,b)=>(a.name||"").localeCompare(b.name||"", "fr", {sensitivity:"base"}))
+      .forEach(s=>{
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s.name;
+        selS.appendChild(opt);
+      });
+  }
+
+  // Campaigns
+  const selC = el("saleCampaign");
+  selC.innerHTML = "";
+  const opt0 = document.createElement("option");
+  opt0.value = "";
+  opt0.textContent = "— Sans campagne —";
+  selC.appendChild(opt0);
+
+  state.campaigns
+    .slice()
+    .sort((a,b)=>(a.name||"").localeCompare(b.name||"", "fr", {sensitivity:"base"}))
+    .forEach(c=>{
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.name;
+      selC.appendChild(opt);
+    });
+}
+
+/* Auto pré-remplissage montant quand on choisit un support */
+el("saleSupport").addEventListener("change", ()=>{
+  const sid = el("saleSupport").value;
+  const sup = state.supports.find(s=> s.id === sid);
+  if(!sup) return;
+
+  // si le montant est vide ou = ancien prix, on pré-remplit
+  const current = el("saleAmount").value;
+  if(current === "" || Number(current) === 0){
+    if(sup.price != null && sup.price !== ""){
+      el("saleAmount").value = Number(sup.price).toFixed(2);
+    }
+  }
+});
+
+/* =========================
+   ROI
+========================= */
+function fillROIFilterCampaigns(){
+  const sel = el("roiCampaignFilter");
+  sel.innerHTML = "";
+  const optAll = document.createElement("option");
+  optAll.value = "";
+  optAll.textContent = "Toutes";
+  sel.appendChild(optAll);
+
+  state.campaigns
+    .slice()
+    .sort((a,b)=>(a.name||"").localeCompare(b.name||"", "fr", {sensitivity:"base"}))
+    .forEach(c=>{
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.name;
+      sel.appendChild(opt);
+    });
+}
+
+function computeROIPerCampaign(fromStr, toStr){
+  // Regroupe ventes par campaignId
+  const salesInRange = state.sales.filter(s=> inRange(s.date, fromStr, toStr));
+
+  const byCampaign = new Map(); // id -> {revenue, count}
+  salesInRange.forEach(s=>{
+    const cid = s.campaignId || ""; // ventes sans campagne
+    if(!byCampaign.has(cid)) byCampaign.set(cid, { revenue:0, count:0 });
+    const agg = byCampaign.get(cid);
+    agg.revenue += Number(s.amount || 0);
+    agg.count += 1;
+  });
+
+  // Pour chaque campagne, calc dépenses + revenus
+  const rows = state.campaigns.map(c=>{
+    const agg = byCampaign.get(c.id) || { revenue:0, count:0 };
+    const spend = Number(c.budget || 0);
+    const rev = agg.revenue;
+    const profit = rev - spend;
+    const roiPct = spend > 0 ? (profit / spend) * 100 : null;
+    const roas = spend > 0 ? (rev / spend) : null;
+    const cpa = agg.count > 0 ? (spend / agg.count) : null;
+
+    return { campaign:c, spend, rev, profit, roiPct, roas, count: agg.count, cpa };
+  });
+
+  // Totaux (sur ventes in range)
+  const totalSpend = state.campaigns.reduce((sum,c)=> sum + Number(c.budget||0), 0);
+  const totalRev = salesInRange.reduce((sum,s)=> sum + Number(s.amount||0), 0);
+  const totalCount = salesInRange.length;
+  const totalProfit = totalRev - totalSpend;
+  const totalRoiPct = totalSpend > 0 ? (totalProfit / totalSpend) * 100 : null;
+  const totalRoas = totalSpend > 0 ? (totalRev / totalSpend) : null;
+  const aov = totalCount > 0 ? (totalRev / totalCount) : 0;
+  const cps = totalCount > 0 ? (totalSpend / totalCount) : null;
+
+  return { rows, totals:{ totalSpend, totalRev, totalProfit, totalRoiPct, totalRoas, totalCount, aov, cps } };
+}
+
+function kpiClassFromProfit(profit, spend){
+  // Visuel simple :
+  // - si spend=0 : warn (pas de lecture ROI)
+  // - profit > 0 : ok
+  // - profit ==0 : warn
+  // - profit < 0 : bad
+  if(Number(spend||0) === 0) return "warn";
+  if(profit > 0) return "ok";
+  if(profit === 0) return "warn";
+  return "bad";
+}
+
+function renderROI(){
+  fillROIFilterCampaigns();
+
+  const fromStr = el("roiFrom").value;
+  const toStr = el("roiTo").value;
+  const selectedCampaignId = el("roiCampaignFilter").value;
+
+  const { rows, totals } = computeROIPerCampaign(fromStr, toStr);
+
+  // KPIs globaux
+  const kpiRow = el("kpiRow");
+  kpiRow.innerHTML = "";
+
+  const kpis = [
+    { label:"Chiffre d’affaires", value: fmtEUR(totals.totalRev), cls:"" },
+    { label:"Dépenses pub", value: fmtEUR(totals.totalSpend), cls:"" },
+    { label:"Bénéfice", value: fmtEUR(totals.totalProfit), cls: kpiClassFromProfit(totals.totalProfit, totals.totalSpend) },
+    { label:"ROI / ROAS", value: formatRoiRoas(totals.totalRoiPct, totals.totalRoas, totals.totalSpend, totals.totalRev), cls:"" },
+    { label:"Nb ventes", value: String(totals.totalCount), cls:"" },
+    { label:"Panier moyen", value: fmtEUR(totals.aov), cls:"" },
+    { label:"Coût / vente", value: totals.cps == null ? "—" : fmtEUR(totals.cps), cls:"" },
+    { label:"Lecture rapide", value: quickRead(totals.totalRev, totals.totalSpend), cls: kpiClassFromProfit(totals.totalProfit, totals.totalSpend) },
+  ];
+
+  kpis.forEach(k=>{
+    const div = document.createElement("div");
+    div.className = "kpi " + (k.cls || "");
+    div.innerHTML = `<div class="label">${escapeHtml(k.label)}</div><div class="value">${escapeHtml(k.value)}</div>`;
+    kpiRow.appendChild(div);
+  });
+
+  // Table par campagne (filtrable)
+  const tb = el("roiTbody");
+  tb.innerHTML = "";
+
+  let filteredRows = rows.slice();
+  if(selectedCampaignId){
+    filteredRows = filteredRows.filter(r=> r.campaign.id === selectedCampaignId);
+  }
+
+  if(filteredRows.length === 0){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 9;
+    td.className = "muted";
+    td.style.padding = "14px 8px";
+    td.textContent = "Aucune donnée pour ce filtre.";
+    tr.appendChild(td);
+    tb.appendChild(tr);
+    return;
+  }
+
+  filteredRows.forEach(r=>{
+    const c = r.campaign;
+    const tr = document.createElement("tr");
+
+    const td1 = document.createElement("td");
+    td1.innerHTML = `<strong>${escapeHtml(c.name||"")}</strong><div class="muted">${escapeHtml(c.goal||"")}</div>`;
+    tr.appendChild(td1);
+
+    const td2 = document.createElement("td");
+    td2.innerHTML = `<span class="tag">${escapeHtml(c.platform||"")}</span>`;
+    tr.appendChild(td2);
+
+    const td3 = document.createElement("td");
+    td3.textContent = fmtEUR(r.spend);
+    tr.appendChild(td3);
+
+    const td4 = document.createElement("td");
+    td4.textContent = fmtEUR(r.rev);
+    tr.appendChild(td4);
+
+    const td5 = document.createElement("td");
+    td5.textContent = fmtEUR(r.profit);
+    tr.appendChild(td5);
+
+    const td6 = document.createElement("td");
+    td6.textContent = formatRoiPct(r.roiPct, r.spend, r.rev);
+    tr.appendChild(td6);
+
+    const td7 = document.createElement("td");
+    td7.textContent = formatRoas(r.roas, r.spend, r.rev);
+    tr.appendChild(td7);
+
+    const td8 = document.createElement("td");
+    td8.textContent = String(r.count);
+    tr.appendChild(td8);
+
+    const td9 = document.createElement("td");
+    td9.textContent = r.cpa == null ? "—" : fmtEUR(r.cpa);
+    tr.appendChild(td9);
+
+    tb.appendChild(tr);
+  });
+}
+
+function formatRoiPct(roiPct, spend, rev){
+  if(Number(spend||0) === 0){
+    return (Number(rev||0) > 0) ? "∞" : "—";
+  }
+  return (roiPct ?? 0).toLocaleString("fr-FR", {maximumFractionDigits:1}) + " %";
+}
+function formatRoas(roas, spend, rev){
+  if(Number(spend||0) === 0){
+    return (Number(rev||0) > 0) ? "∞" : "—";
+  }
+  return (roas ?? 0).toLocaleString("fr-FR", {maximumFractionDigits:2});
+}
+function formatRoiRoas(roiPct, roas, spend, rev){
+  if(Number(spend||0) === 0){
+    return (Number(rev||0) > 0) ? "∞ / ∞" : "—";
+  }
+  const a = (roiPct ?? 0).toLocaleString("fr-FR", {maximumFractionDigits:1}) + "%";
+  const b = (roas ?? 0).toLocaleString("fr-FR", {maximumFractionDigits:2});
+  return `${a} / ${b}`;
+}
+function quickRead(rev, spend){
+  if(Number(spend||0) === 0){
+    return (Number(rev||0) > 0) ? "Ventes sans dépenses" : "Aucune dépense";
+  }
+  if(rev > spend) return "Rentable ✅";
+  if(rev === spend) return "À l’équilibre";
+  return "À optimiser";
+}
+
+/* =========================
+   Export / Import
+========================= */
+function download(filename, text, mime="application/json"){
+  const blob = new Blob([text], {type:mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function exportAll(){
+  const data = {
+    app: "co&mhc-crm",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    supports: state.supports,
+    campaigns: state.campaigns,
+    sales: state.sales
+  };
+  download(`co-mhc-crm-export-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(data, null, 2));
+}
+
+async function importFile(file){
+  const reader = new FileReader();
+  reader.onload = async ()=>{
+    try{
+      const parsed = JSON.parse(reader.result);
+      const supports = Array.isArray(parsed.supports) ? parsed.supports : [];
+      const campaigns = Array.isArray(parsed.campaigns) ? parsed.campaigns : [];
+      const sales = Array.isArray(parsed.sales) ? parsed.sales : [];
+
+      if(!confirm(`Importer ${supports.length} support(s), ${campaigns.length} campagne(s), ${sales.length} vente(s) ? (cela remplacera la base actuelle)`)) return;
+
+      await dbClearAll();
+      for(const s of supports) await dbPut(STORE_SUPPORTS, sanitizeSupport(s));
+      for(const c of campaigns) await dbPut(STORE_CAMPAIGNS, sanitizeCampaign(c));
+      for(const v of sales) await dbPut(STORE_SALES, sanitizeSale(v));
+
+      await reloadAll();
+      alert("Import terminé ✅");
+    }catch(e){
+      alert("Import impossible : fichier non valide.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function sanitizeSupport(s){
+  return {
+    id: s.id || uid("sup"),
+    name: String(s.name || "").trim(),
+    type: String(s.type || "Guide"),
+    price: s.price === "" || s.price == null ? "" : Number(s.price),
+    domain: String(s.domain || ""),
+    audience: String(s.audience || ""),
+    active: (s.active === false || s.active === "false") ? false : true,
+    notes: String(s.notes || ""),
+    createdAt: s.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+}
+function sanitizeCampaign(c){
+  return {
+    id: c.id || uid("cam"),
+    name: String(c.name || "").trim(),
+    platform: String(c.platform || "Meta Ads"),
+    budget: Number(c.budget || 0),
+    start: String(c.start || ""),
+    end: String(c.end || ""),
+    goal: String(c.goal || ""),
+    notes: String(c.notes || ""),
+    createdAt: c.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+}
+function sanitizeSale(v){
+  return {
+    id: v.id || uid("sale"),
+    date: String(v.date || ""),
+    amount: Number(v.amount || 0),
+    client: String(v.client || ""),
+    supportId: String(v.supportId || ""),
+    campaignId: String(v.campaignId || ""),
+    channel: String(v.channel || "Payhip"),
+    coupon: String(v.coupon || ""),
+    notes: String(v.notes || ""),
+    createdAt: v.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+/* =========================
+   CRUD events
+========================= */
+el("supportSearch").addEventListener("input", (e)=>{ state.supportQ = e.target.value; renderSupportTable(); });
+el("campaignSearch").addEventListener("input", (e)=>{ state.campaignQ = e.target.value; renderCampaignTable(); });
+el("saleSearch").addEventListener("input", (e)=>{ state.saleQ = e.target.value; renderSaleTable(); });
+
+el("newSupportBtn").addEventListener("click", ()=>{ clearSupportForm(); el("supportName").focus(); });
+el("newCampaignBtn").addEventListener("click", ()=>{ clearCampaignForm(); el("campaignName").focus(); });
+el("newSaleBtn").addEventListener("click", ()=>{ clearSaleForm(); el("saleClient").focus(); });
+
+el("clearSupportBtn").addEventListener("click", clearSupportForm);
+el("clearCampaignBtn").addEventListener("click", clearCampaignForm);
+el("clearSaleBtn").addEventListener("click", clearSaleForm);
+
+el("supportForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const id = el("supportId").value || uid("sup");
+  const existing = state.supports.find(x=> x.id === id);
+
+  const item = {
+    id,
+    name: el("supportName").value.trim(),
+    type: el("supportType").value,
+    price: el("supportPrice").value === "" ? "" : Number(el("supportPrice").value),
+    domain: el("supportDomain").value.trim(),
+    audience: el("supportAudience").value.trim(),
+    active: el("supportActive").value === "true",
+    notes: el("supportNotes").value,
+    createdAt: existing?.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  if(!item.name){ alert("Ajoute un nom de support 🙂"); return; }
+
+  await dbPut(STORE_SUPPORTS, item);
+  await reloadAll();
+  state.selectedSupportId = item.id;
+  setSupportForm(item);
+});
+
+el("campaignForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const id = el("campaignId").value || uid("cam");
+  const existing = state.campaigns.find(x=> x.id === id);
+
+  const item = {
+    id,
+    name: el("campaignName").value.trim(),
+    platform: el("campaignPlatform").value,
+    budget: el("campaignBudget").value === "" ? 0 : Number(el("campaignBudget").value),
+    start: el("campaignStart").value,
+    end: el("campaignEnd").value,
+    goal: el("campaignGoal").value.trim(),
+    notes: el("campaignNotes").value,
+    createdAt: existing?.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  if(!item.name){ alert("Ajoute un nom de campagne 🙂"); return; }
+
+  await dbPut(STORE_CAMPAIGNS, item);
+  await reloadAll();
+  state.selectedCampaignId = item.id;
+  setCampaignForm(item);
+});
+
+el("saleForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const id = el("saleId").value || uid("sale");
+  const existing = state.sales.find(x=> x.id === id);
+
+  const item = {
+    id,
+    date: el("saleDate").value || new Date().toISOString().slice(0,10),
+    amount: el("saleAmount").value === "" ? 0 : Number(el("saleAmount").value),
+    client: el("saleClient").value.trim(),
+    supportId: el("saleSupport").value,
+    campaignId: el("saleCampaign").value,
+    channel: el("saleChannel").value,
+    coupon: el("saleCoupon").value.trim(),
+    notes: el("saleNotes").value,
+    createdAt: existing?.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  if(!item.supportId){ alert("Choisis un support 🙂"); return; }
+  // client optionnel, mais utile
+  await dbPut(STORE_SALES, item);
+  await reloadAll();
+  state.selectedSaleId = item.id;
+  setSaleForm(item);
+});
+
+el("deleteSupportBtn").addEventListener("click", async ()=>{
+  const id = el("supportId").value;
+  if(!id) return;
+  const s = state.supports.find(x=> x.id === id);
+  if(!s) return;
+  if(!confirm(`Supprimer le support “${s.name}” ? (les ventes liées resteront, mais le nom pourra apparaître “—”)`)) return;
+  await dbDelete(STORE_SUPPORTS, id);
+  await reloadAll();
+  clearSupportForm();
+});
+
+el("deleteCampaignBtn").addEventListener("click", async ()=>{
+  const id = el("campaignId").value;
+  if(!id) return;
+  const c = state.campaigns.find(x=> x.id === id);
+  if(!c) return;
+  if(!confirm(`Supprimer la campagne “${c.name}” ? (les ventes liées resteront “sans campagne”)`)) return;
+
+  // Option : détacher les ventes de cette campagne (évite ids orphelins)
+  const affected = state.sales.filter(v=> v.campaignId === id);
+  for(const v of affected){
+    await dbPut(STORE_SALES, { ...v, campaignId:"", updatedAt:new Date().toISOString() });
+  }
+
+  await dbDelete(STORE_CAMPAIGNS, id);
+  await reloadAll();
+  clearCampaignForm();
+});
+
+el("deleteSaleBtn").addEventListener("click", async ()=>{
+  const id = el("saleId").value;
+  if(!id) return;
+  const v = state.sales.find(x=> x.id === id);
+  if(!v) return;
+  if(!confirm("Supprimer cette vente ?")) return;
+  await dbDelete(STORE_SALES, id);
+  await reloadAll();
+  clearSaleForm();
+});
+
+/* ROI filter events */
+el("roiCampaignFilter").addEventListener("change", renderROI);
+el("roiFrom").addEventListener("change", renderROI);
+el("roiTo").addEventListener("change", renderROI);
+el("roiClearDates").addEventListener("click", ()=>{
+  el("roiFrom").value = "";
+  el("roiTo").value = "";
+  renderROI();
+});
+
+/* Export / Import / Wipe */
+el("exportBtn").addEventListener("click", exportAll);
+el("importBtn").addEventListener("click", ()=>{
+  el("fileInput").value = "";
+  el("fileInput").click();
+});
+el("fileInput").addEventListener("change", (e)=>{
+  const f = e.target.files?.[0];
+  if(f) importFile(f);
+});
+el("wipeBtn").addEventListener("click", async ()=>{
+  if(!confirm("Tout effacer ? (pense à exporter avant)")) return;
+  await dbClearAll();
+  await reloadAll();
+  clearSupportForm(); clearCampaignForm(); clearSaleForm();
+  alert("Base effacée.");
+});
+
+/* =========================
+   Reload + initial seed (optionnel)
+========================= */
+async function reloadAll(){
+  state.supports = await dbAll(STORE_SUPPORTS);
+  state.campaigns = await dbAll(STORE_CAMPAIGNS);
+  state.sales = await dbAll(STORE_SALES);
+
+  renderSupportTable();
+  renderCampaignTable();
+  refreshSaleSelects();
+  renderSaleTable();
+
+  // ROI selects
+  fillROIFilterCampaigns();
+
+  // si on est sur l’onglet ROI, refresh
+  const activeTab = $$(".tab").find(t=> t.classList.contains("active"))?.dataset.tab;
+  if(activeTab === "roi") renderROI();
+
+  // Activer/désactiver boutons delete selon ids présents
+  el("deleteSupportBtn").disabled = !el("supportId").value;
+  el("deleteCampaignBtn").disabled = !el("campaignId").value;
+  el("deleteSaleBtn").disabled = !el("saleId").value;
+}
+
+async function seedIfEmpty(){
+  const supports = await dbAll(STORE_SUPPORTS);
+  const campaigns = await dbAll(STORE_CAMPAIGNS);
+  const sales = await dbAll(STORE_SALES);
+
+  // Si tu ne veux pas d’exemples, laisse comme ça (seed très léger, seulement si base vide)
+  if(supports.length === 0 && campaigns.length === 0 && sales.length === 0){
+    const s1 = { id: uid("sup"), name:"(Exemple) Guide IA", type:"Guide", price:19.00, domain:"IA", audience:"Débutants", active:true, notes:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+    const c1 = { id: uid("cam"), name:"(Exemple) Meta – Test", platform:"Meta Ads", budget:120.00, start:"", end:"", goal:"Test créa", notes:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+    const v1 = { id: uid("sale"), date:new Date().toISOString().slice(0,10), amount:19.00, client:"(Exemple) Client", supportId:s1.id, campaignId:c1.id, channel:"Payhip", coupon:"", notes:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+
+    await dbPut(STORE_SUPPORTS, s1);
+    await dbPut(STORE_CAMPAIGNS, c1);
+    await dbPut(STORE_SALES, v1);
+  }
+}
+
+/* =========================
+   Init
+========================= */
+(async function init(){
+  await seedIfEmpty();
+  await reloadAll();
+
+  // init forms
+  clearSupportForm();
+  clearCampaignForm();
+  clearSaleForm();
+
+  // init selects ROI + sales
+  fillROIFilterCampaigns();
+  refreshSaleSelects();
+
+  // default sale date
+  el("saleDate").value = new Date().toISOString().slice(0,10);
+})();
+</script>
+</body>
+</html>
